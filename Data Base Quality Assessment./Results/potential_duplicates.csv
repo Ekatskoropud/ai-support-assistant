@@ -1,0 +1,9 @@
+﻿document_a,document_b,title_a,title_b,similarity,category_a,category_b
+BIL_003,BIL_008,Refund policy for subscriptions,Refund eligibility for new subscriptions (previous policy),0.805922,Billing,Billing
+ACC_005,SEC_004,Close your personal account,Workspace deletion and data retention,0.78566736,Account Management,Security
+INT_004,TRO_003,Import tasks from a CSV file,Fix rejected CSV task imports,0.78356194,Integrations,Troubleshooting
+ACC_004,SUB_005,Invite and remove workspace members,Manage paid seats,0.743424,Account Management,Subscription
+BIL_005,SUB_005,Understand seat charges and prorated billing,Manage paid seats,0.72858876,Billing,Subscription
+SUB_003,SEC_004,Cancel a paid subscription,Workspace deletion and data retention,0.71579355,Subscription,Security
+ACC_002,ACC_003,Reset a forgotten password,Change your profile and email address,0.71470016,Account Management,Account Management
+ACC_001,ACC_003,Create a FlowDesk account,Change your profile and email address,0.7072629,Account Management,Account Management
