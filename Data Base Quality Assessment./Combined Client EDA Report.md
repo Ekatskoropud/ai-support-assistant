@@ -5,20 +5,27 @@
 This exploratory analysis assesses the structure and quality of the knowledge base and support-ticket datasets, examines the recorded links between them, and identifies preparation work for a retrieval-augmented generation prototype. 
 
 The knowledge base is a candidate source for retrieval. 
+
 Сustomer questions are candidate inputs for evaluating whether the system finds useful evidence and responds appropriately.
 
 The snapshot contains **50 knowledge-base documents** and **1,000 support tickets**. Structural checks found unique document and ticket IDs. All 145 recorded knowledge-base internal links point to existing documents, although one points to an archived article. All 965 parsed ticket-to-document links point to existing document IDs and none directly to an archived article. These checks do not establish that the linked content answers the customer’s question.
 
-The ticket dataset contains 164 records labeled Partial or None for knowledge coverage and 336 without a CSAT rating. Existing coverage and automation labels are hypotheses, not independently verified measurements. The datasets provide a starting point for a prototype and its evaluation; they do not yet establish factual accuracy, actual customer-need coverage, representativeness, or readiness for automatic customer-facing answers.
+The ticket dataset contains 164 records labeled Partial or None for knowledge coverage and 336 without a CSAT rating. 
+
+Existing coverage and automation labels are hypotheses, not independently verified measurements. 
+
+The datasets provide a starting point for a prototype and its evaluation. They do not yet establish factual accuracy, actual customer-need coverage, representativeness, or readiness for automatic customer-facing answers.
 
 ## 2. Scope and limitations
 
 | Dataset | Scope | Main fields and use |
 |---|---|---|
-| `Data/knowledge_base.csv` | 50 documents, 12 original fields; 48 Active and 2 Archived | Article text and metadata; candidate retrieval corpus |
-| `Data/customer_support_tickets.csv` | 1,000 tickets, 22 original fields, 488 distinct customer IDs | Customer questions, historical responses, outcomes and recorded article links; candidate evaluation material |
+| `Data/knowledge_base.csv` | 50 documents, 12 original fields; 48 Active and 2 Archived | Each row represents a knowledge base document, identified by `document_id`. The source table contains metadata, content, tags, and related document IDs. The ID uniqueness check confirms this granularity for the current data. Dates and statuses are metadata and do not guarantee that the content is current.|
+| `Data/customer_support_tickets.csv` | 1,000 tickets, 22 original fields, 488 distinct customer IDs | One row is assumed to represent one ticket. Confirm the source and generation method, the meaning of each status, and whether a ticket can contain several messages. These facts cannot be established from the CSV alone; candidate evaluation material |
 
-Knowledge-base age figures below use **9 December 2026** as the analysis date. Ticket creation dates range from **2 March to 30 November 2026, UTC**. These dates do not establish when either file was exported or generated. The source, completeness and representativeness of both datasets remain to be confirmed. One row per ticket is supported by unique ticket IDs, but the source-system definition and whether a ticket can contain multiple messages require confirmation.
+Knowledge-base age figures below use **9 December 2026** as the analysis date.
+
+Ticket creation dates range from **2 March to 30 November 2026, UTC**. 
 
 EDA screens for patterns and structural issues. It does not independently verify business rules, article accuracy, answer quality, user access, privacy compliance or RAG performance.
 
